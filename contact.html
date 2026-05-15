@@ -1,0 +1,598 @@
+<!-- ========================= -->
+<!-- CONTACT PAGE : contact.html -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact - Kalamansig Tower</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== BASE ===== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:mintcream;
+  color:darkslategray;
+  overflow-x:hidden;
+}
+
+/* ===== RESPONSIVE IMAGES ===== */
+
+img{
+  max-width:100%;
+  height:auto;
+}
+
+/* ===== NAV ===== */
+
+nav{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 8%;
+  background:rgba(20,90,50,0.95);
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:1000;
+}
+
+.logo{
+  color:white;
+  font-size:1.8rem;
+  font-weight:700;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  list-style:none;
+}
+
+.nav-links li{
+  position:relative;
+}
+
+.nav-links li a,
+.drop-btn{
+  color:white;
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-size:1rem;
+  font-weight:500;
+  padding:12px 18px;
+  border-radius:10px;
+  transition:0.3s;
+  text-decoration:none;
+}
+
+.nav-links li a:hover,
+.drop-btn:hover{
+  background:rgba(255,255,255,0.12);
+}
+
+/* ===== DROPDOWN ===== */
+
+.dropdown-menu{
+  position:absolute;
+  top:58px;
+  left:0;
+  background:white;
+  min-width:200px;
+  border-radius:12px;
+  overflow:hidden;
+  display:none;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.dropdown-menu.show{
+  display:block;
+}
+
+.dropdown-menu li a{
+  display:block;
+  padding:12px 16px;
+  color:darkslategray;
+}
+
+.dropdown-menu li a:hover{
+  background:mintcream;
+  color:seagreen;
+}
+
+/* ===== HEADER ===== */
+
+header{
+  background:
+  linear-gradient(rgba(46,139,87,0.75),rgba(46,139,87,0.75)),
+  url('https://i.imgur.com/eU1I8w9.jpeg');
+
+  background-size:cover;
+  background-position:center;
+  min-height:60vh;
+  height:auto;
+  padding-top:80px;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+  min-height:calc(60vh - 80px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+.hero-content{
+  width:100%;
+  max-width:850px;
+}
+
+.hero-content h1{
+  font-size:3.5rem;
+  margin-bottom:10px;
+  line-height:1.2;
+}
+
+.hero-content p{
+  max-width:750px;
+  font-size:1.1rem;
+  line-height:1.7;
+  margin:auto;
+}
+
+/* ===== CONTACT SECTION ===== */
+
+section{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:60px 20px;
+}
+
+.contact-box{
+  background:seagreen;
+  color:white;
+  padding:60px;
+  border-radius:25px;
+  text-align:center;
+  max-width:800px;
+  width:100%;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.contact-box h1{
+  font-size:3rem;
+  margin-bottom:20px;
+}
+
+.contact-box p{
+  line-height:1.8;
+  margin-bottom:20px;
+  font-size:1.05rem;
+}
+
+/* ===== BUTTON ===== */
+
+.view-btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:14px 35px;
+  background:white;
+  color:seagreen;
+  border:none;
+  border-radius:40px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+  font-size:1rem;
+}
+
+.view-btn:hover{
+  opacity:0.85;
+  transform:translateY(-2px);
+}
+
+/* ===== MODAL ===== */
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+  padding:20px;
+}
+
+.modal-content{
+  background:white;
+  padding:30px;
+  width:90%;
+  max-width:600px;
+  border-radius:15px;
+  position:relative;
+  max-height:90vh;
+  overflow-y:auto;
+}
+
+.modal-content h2{
+  color:seagreen;
+  margin-bottom:20px;
+}
+
+.modal-content a{
+  display:block;
+  margin:12px 0;
+  color:darkslategray;
+  text-decoration:none;
+  font-weight:500;
+  line-height:1.6;
+  word-break:break-word;
+}
+
+.modal-content a:hover{
+  color:seagreen;
+}
+
+.close{
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media(max-width:992px){
+
+  nav{
+    padding:16px 5%;
+  }
+
+  section{
+    padding:70px 6%;
+  }
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .hero p{
+    font-size:1rem;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:2.4rem;
+  }
+
+}
+
+/* ===== TABLET ===== */
+
+@media(max-width:768px){
+
+  nav{
+    flex-direction:column;
+    gap:12px;
+    padding:15px 5%;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+  }
+
+  .nav-links a,
+  .drop-btn{
+    padding:10px 14px;
+    font-size:0.95rem;
+  }
+
+  header{
+    height:auto;
+    min-height:65vh;
+  }
+
+  .hero{
+    height:auto;
+    padding:120px 20px 80px;
+  }
+
+  .hero h1{
+    font-size:2.5rem;
+    line-height:1.2;
+  }
+
+  .hero p{
+    font-size:0.96rem;
+    line-height:1.8;
+  }
+
+  section{
+    padding:65px 5%;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:2rem;
+  }
+
+  .section-title p,
+  .timeline-subtitle,
+  .intro p{
+    font-size:0.95rem;
+  }
+
+  .cards,
+  .foods,
+  .gallery,
+  .fact-grid,
+  .timeline-grid,
+  .street-list{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    width:100%;
+    right:-100%;
+  }
+
+  .modal-content{
+    width:95%;
+    padding:25px;
+  }
+
+  .quote-box{
+    padding:35px 25px;
+  }
+
+  .quote-box h2{
+    font-size:1.7rem;
+  }
+
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:480px){
+
+  .logo{
+    font-size:1.4rem;
+    text-align:center;
+  }
+
+  .hero h1{
+    font-size:2rem;
+  }
+
+  .hero p{
+    font-size:0.92rem;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:1.7rem;
+  }
+
+  .intro-box,
+  .street-box,
+  .card-content,
+  .food-content,
+  .fact-card,
+  .timeline-card{
+    padding:20px;
+  }
+
+  .btn,
+  .food button{
+    width:100%;
+  }
+
+  .dropdown-menu{
+    min-width:180px;
+  }
+
+  .gallery-item img,
+  .card img,
+  .food img{
+    height:220px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav>
+
+<div class="logo">Kalamansig Tourism</div>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+
+<li>
+<button class="drop-btn" onclick="toggleDropdown('towerMenu')">
+Tower ▾
+</button>
+
+<ul class="dropdown-menu" id="towerMenu">
+<li><a href="history.html">History</a></li>
+<li><a href="facts.html">Facts</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="purpose.html">Purpose</a></li>
+</ul>
+</li>
+
+<li>
+<button class="drop-btn" onclick="toggleDropdown('kalamansigMenu')">
+Kalamansig ▾
+</button>
+
+<ul class="dropdown-menu" id="kalamansigMenu">
+<li><a href="foods.html">Foods</a></li>
+<li><a href="culture.html">Culture</a></li>
+<li><a href="festivities.html">Festivities</a></li>
+</ul>
+</li>
+
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<header>
+
+<div class="hero">
+
+<div class="hero-content">
+
+<h1>Contact Us</h1>
+
+<p>
+Connect with the official tourism pages of Kalamansig and explore the beauty of the Kalamansig Tower.
+</p>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- CONTACT SECTION -->
+
+<section>
+
+<div class="contact-box">
+
+<h1>Let’s Connect</h1>
+
+<p>
+Stay updated with official tourism pages, local government information,
+and community updates from Kalamansig, Sultan Kudarat.
+</p>
+
+<button class="view-btn" onclick="openModal()">
+View Links
+</button>
+
+</div>
+
+</section>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">×</span>
+
+<h2>Official Links</h2>
+
+<a href="https://www.facebook.com/KalamansigBayangPinagpala" target="_blank">
+LGU Kalamansig - Bayang Pinagpala
+</a>
+
+<a href="https://www.facebook.com/LGUPESOKALAMANSIG" target="_blank">
+LGU PESO Kalamansig
+</a>
+
+<a href="https://www.facebook.com/kalamansig.tourism" target="_blank">
+Kalamansig Tourism
+</a>
+
+<p style="margin-top:15px;color:gray;">
+Email: lgukalamansig.tourism@gmail.com
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+/* DROPDOWN */
+
+function toggleDropdown(id){
+
+  const menu = document.getElementById(id);
+
+  document.querySelectorAll(".dropdown-menu").forEach(m=>{
+
+    if(m!==menu) m.classList.remove("show");
+
+  });
+
+  menu.classList.toggle("show");
+}
+
+/* MODAL */
+
+function openModal(){
+
+  document.getElementById("modal").style.display="flex";
+
+}
+
+function closeModal(){
+
+  document.getElementById("modal").style.display="none";
+
+}
+
+/* CLOSE WHEN CLICKING OUTSIDE MODAL */
+
+window.addEventListener("click", function(e){
+
+  const modal = document.getElementById("modal");
+
+  if(e.target === modal){
+
+    modal.style.display = "none";
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>

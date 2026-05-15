@@ -1,0 +1,590 @@
+<!-- ========================= -->
+<!-- ABOUT PAGE : about.html -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Kalamansig Tower</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== BASE ===== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:mintcream;
+  color:darkslategray;
+  overflow-x:hidden;
+}
+
+/* ===== RESPONSIVE IMAGES ===== */
+
+img{
+  max-width:100%;
+  height:auto;
+  display:block;
+}
+
+/* ===== NAV ===== */
+
+nav{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 8%;
+  background:rgba(20,90,50,0.95);
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:1000;
+}
+
+.logo{
+  color:white;
+  font-size:1.8rem;
+  font-weight:700;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  list-style:none;
+}
+
+.nav-links li{
+  position:relative;
+}
+
+.nav-links li a,
+.drop-btn{
+  color:white;
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-size:1rem;
+  font-weight:500;
+  padding:12px 18px;
+  border-radius:10px;
+  transition:0.3s;
+  text-decoration:none;
+}
+
+.nav-links li a:hover,
+.drop-btn:hover{
+  background:rgba(255,255,255,0.12);
+}
+
+/* ===== DROPDOWN ===== */
+
+.dropdown-menu{
+  position:absolute;
+  top:58px;
+  left:0;
+  background:white;
+  min-width:200px;
+  border-radius:12px;
+  overflow:hidden;
+  display:none;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.dropdown-menu.show{
+  display:block;
+}
+
+.dropdown-menu li a{
+  display:block;
+  padding:12px 16px;
+  color:darkslategray;
+}
+
+.dropdown-menu li a:hover{
+  background:mintcream;
+  color:seagreen;
+}
+
+/* ===== HEADER ===== */
+
+header{
+  background:
+  linear-gradient(rgba(46,139,87,0.7),rgba(46,139,87,0.7)),
+  url('https://i.imgur.com/eU1I8w9.jpeg');
+
+  background-size:cover;
+  background-position:center;
+
+  min-height:60vh;
+  height:auto;
+  padding-top:80px;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+  min-height:calc(60vh - 80px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+.hero-content{
+  width:100%;
+  max-width:900px;
+}
+
+.hero-content h1{
+  font-size:3.5rem;
+  margin-bottom:10px;
+  line-height:1.2;
+}
+
+.hero-content p{
+  max-width:700px;
+  margin:auto;
+  line-height:1.8;
+  font-size:1.05rem;
+}
+
+/* ===== SECTION ===== */
+
+section{
+  padding:80px 10%;
+}
+
+.title{
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.title h1{
+  font-size:3rem;
+  color:seagreen;
+  margin-bottom:10px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:white;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.card h2{
+  padding:20px 20px 10px;
+  color:seagreen;
+}
+
+.card p{
+  padding:0 20px 20px;
+  line-height:1.7;
+}
+
+/* ===== INFO SECTION ===== */
+
+.extra-info{
+  max-width:1000px;
+  margin:0 auto 60px auto;
+  line-height:1.9;
+}
+
+.extra-info h2{
+  color:seagreen;
+  margin-top:25px;
+  font-size:1.6rem;
+}
+
+.extra-info p{
+  margin-top:10px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media(max-width:992px){
+
+  nav{
+    padding:16px 5%;
+  }
+
+  section{
+    padding:70px 6%;
+  }
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .hero p{
+    font-size:1rem;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:2.4rem;
+  }
+
+}
+
+/* ===== TABLET ===== */
+
+@media(max-width:768px){
+
+  nav{
+    flex-direction:column;
+    gap:12px;
+    padding:15px 5%;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+  }
+
+  .nav-links a,
+  .drop-btn{
+    padding:10px 14px;
+    font-size:0.95rem;
+  }
+
+  header{
+    height:auto;
+    min-height:65vh;
+  }
+
+  .hero{
+    height:auto;
+    padding:120px 20px 80px;
+  }
+
+  .hero h1{
+    font-size:2.5rem;
+    line-height:1.2;
+  }
+
+  .hero p{
+    font-size:0.96rem;
+    line-height:1.8;
+  }
+
+  section{
+    padding:65px 5%;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:2rem;
+  }
+
+  .section-title p,
+  .timeline-subtitle,
+  .intro p{
+    font-size:0.95rem;
+  }
+
+  .cards,
+  .foods,
+  .gallery,
+  .fact-grid,
+  .timeline-grid,
+  .street-list{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    width:100%;
+    right:-100%;
+  }
+
+  .modal-content{
+    width:95%;
+    padding:25px;
+  }
+
+  .quote-box{
+    padding:35px 25px;
+  }
+
+  .quote-box h2{
+    font-size:1.7rem;
+  }
+
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:480px){
+
+  .logo{
+    font-size:1.4rem;
+    text-align:center;
+  }
+
+  .hero h1{
+    font-size:2rem;
+  }
+
+  .hero p{
+    font-size:0.92rem;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:1.7rem;
+  }
+
+  .intro-box,
+  .street-box,
+  .card-content,
+  .food-content,
+  .fact-card,
+  .timeline-card{
+    padding:20px;
+  }
+
+  .btn,
+  .food button{
+    width:100%;
+  }
+
+  .dropdown-menu{
+    min-width:180px;
+  }
+
+  .gallery-item img,
+  .card img,
+  .food img{
+    height:220px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<!-- NAV -->
+
+<nav>
+
+<div class="logo">Kalamansig Tourism</div>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+
+<li>
+<button class="drop-btn" onclick="toggleDropdown('towerMenu')">
+Tower ▾
+</button>
+
+<ul class="dropdown-menu" id="towerMenu">
+<li><a href="history.html">History</a></li>
+<li><a href="facts.html">Facts</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="purpose.html">Purpose</a></li>
+</ul>
+</li>
+
+<li>
+<button class="drop-btn" onclick="toggleDropdown('kalamansigMenu')">
+Kalamansig ▾
+</button>
+
+<ul class="dropdown-menu" id="kalamansigMenu">
+<li><a href="foods.html">Foods</a></li>
+<li><a href="culture.html">Culture</a></li>
+<li><a href="festivities.html">Festivities</a></li>
+</ul>
+</li>
+
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<div class="hero-content">
+
+<h1>About the Kalamansig Tower</h1>
+
+<p>
+Discover the story, purpose, and significance of the Kalamansig Tower —
+a symbol of pride, unity, and identity in Sultan Kudarat.
+</p>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- ========================= -->
+<!-- MAIN CONTENT -->
+<!-- ========================= -->
+
+<section>
+
+<div class="extra-info">
+
+<h2>What is this Website?</h2>
+
+<p>
+This website is a tourism and informational platform dedicated to the Kalamansig Tower.
+It showcases its history, cultural value, and importance as one of the key landmarks in Kalamansig, Sultan Kudarat.
+</p>
+
+<h2>Creator</h2>
+
+<p>
+This website is created by <b>Samuel Surigao</b>, a 2nd Year Information Technology student.
+It is developed as a school project to promote local tourism and enhance web development skills.
+</p>
+
+<h2>Purpose</h2>
+
+<p>
+The purpose of this website is to promote awareness of the Kalamansig Tower,
+highlight its cultural and historical significance, and encourage tourism in the municipality.
+</p>
+
+<h2>About the Kalamansig Tower</h2>
+
+<p>
+The Kalamansig Tower is a symbolic landmark that represents the identity, unity, and pride of the people of Kalamansig.
+It stands as a reminder of progress and community strength, often visited for its scenic views and historical value.
+</p>
+
+<h2>Fun Facts</h2>
+
+<p>
+• The tower is considered a local landmark of pride and identity.<br>
+• It is a growing tourist attraction in Sultan Kudarat.<br>
+• Visitors often use it as a scenic viewpoint.<br>
+• It represents unity and development of the community.<br>
+• It is one of the most recognized symbols in Kalamansig.
+</p>
+
+<h2>About Kalamansig (Context)</h2>
+
+<p>
+Kalamansig is a coastal municipality in Sultan Kudarat known for its natural beauty,
+peaceful environment, marine resources, and rich cultural heritage.
+It serves as the home of the Kalamansig Tower.
+</p>
+
+</div>
+
+<div class="title">
+
+<h1>Explore Kalamansig</h1>
+
+<p>
+Discover the beauty of nature, culture, and coastal life surrounding Kalamansig.
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://i.imgur.com/b2rPKIy.jpeg" alt="Coastal Beauty">
+<h2>Coastal Beauty</h2>
+<p>Relaxing sea views and peaceful shoreline scenery.</p>
+</div>
+
+<div class="card">
+<img src="https://i.imgur.com/CqwbFlt.png" alt="Nature Views">
+<h2>Nature Views</h2>
+<p>Green landscapes and calming natural environments.</p>
+</div>
+
+<div class="card">
+<img src="https://i.imgur.com/8F5nvbP.jpeg" alt="Cultural Identity">
+<h2>Cultural Identity</h2>
+<p>Strong traditions and warm community spirit.</p>
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+/* DROPDOWN */
+
+function toggleDropdown(id){
+
+  const menu = document.getElementById(id);
+
+  document.querySelectorAll(".dropdown-menu").forEach(m=>{
+
+    if(m!==menu) m.classList.remove("show");
+
+  });
+
+  menu.classList.toggle("show");
+}
+
+/* CLOSE DROPDOWN */
+
+window.addEventListener("click", function(e){
+
+  if(!e.target.classList.contains("drop-btn")){
+
+    document.querySelectorAll(".dropdown-menu")
+    .forEach(m=>m.classList.remove("show"));
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>

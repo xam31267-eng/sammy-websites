@@ -1,0 +1,946 @@
+<!-- ========================= -->
+<!-- CULTURE PAGE : culture.html -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Culture of Kalamansig | Kalamansig Tourism</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== BASE ===== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:mintcream;
+  color:darkslategray;
+  overflow-x:hidden;
+}
+
+/* ===== NAVIGATION ===== */
+
+nav{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 8%;
+  background:rgba(20,90,50,0.95);
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:1000;
+  backdrop-filter:blur(10px);
+}
+
+.logo{
+  color:white;
+  font-size:1.8rem;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  list-style:none;
+}
+
+.nav-links li{
+  position:relative;
+}
+
+.nav-links a,
+.drop-btn{
+  color:white;
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-size:1rem;
+  font-weight:500;
+  padding:12px 18px;
+  border-radius:10px;
+  transition:0.3s;
+  text-decoration:none;
+}
+
+.nav-links a:hover,
+.drop-btn:hover{
+  background:rgba(255,255,255,0.12);
+}
+
+/* ===== DROPDOWN ===== */
+
+.dropdown-menu{
+  position:absolute;
+  top:58px;
+  left:0;
+  background:white;
+  min-width:210px;
+  border-radius:14px;
+  overflow:hidden;
+  display:none;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.dropdown-menu.show{
+  display:block;
+}
+
+.dropdown-menu a{
+  display:block;
+  padding:14px;
+  color:darkslategray;
+  transition:0.3s;
+}
+
+.dropdown-menu a:hover{
+  background:mintcream;
+  color:seagreen;
+}
+
+/* ===== HEADER ===== */
+
+header{
+  background:
+  linear-gradient(rgba(0,0,0,0.55),rgba(0,70,0,0.55)),
+  url('https://i.imgur.com/gIUQL0G.jpeg');
+
+  background-size:cover;
+  background-position:center;
+  height:75vh;
+  padding-top:80px;
+  position:relative;
+}
+
+.hero{
+  height:calc(75vh - 80px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+.hero-content{
+  max-width:900px;
+}
+
+.hero-tag{
+  display:inline-block;
+  background:rgba(255,255,255,0.18);
+  padding:10px 20px;
+  border-radius:40px;
+  margin-bottom:20px;
+  font-size:0.9rem;
+  backdrop-filter:blur(6px);
+}
+
+.hero-content h1{
+  font-size:4.3rem;
+  margin-bottom:18px;
+  line-height:1.1;
+}
+
+.hero-content p{
+  max-width:820px;
+  margin:auto;
+  line-height:1.9;
+  font-size:1.08rem;
+}
+
+/* ===== INTRO SECTION ===== */
+
+.intro{
+  padding:90px 10% 50px;
+}
+
+.intro-box{
+  background:white;
+  border-radius:30px;
+  padding:50px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.08);
+  position:relative;
+  overflow:hidden;
+}
+
+.intro-box::before{
+  content:"";
+  position:absolute;
+  width:250px;
+  height:250px;
+  background:rgba(46,139,87,0.08);
+  border-radius:50%;
+  top:-80px;
+  right:-80px;
+}
+
+.intro-box h2{
+  color:seagreen;
+  font-size:2.7rem;
+  margin-bottom:20px;
+  position:relative;
+}
+
+.intro-box p{
+  line-height:1.9;
+  font-size:1.05rem;
+  position:relative;
+}
+
+/* ===== CULTURE HIGHLIGHTS ===== */
+
+.highlights{
+  padding:40px 10% 90px;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-title h2{
+  font-size:3rem;
+  color:seagreen;
+  margin-bottom:15px;
+}
+
+.section-title p{
+  max-width:850px;
+  margin:auto;
+  line-height:1.8;
+}
+
+/* ===== ALTERNATING LAYOUT ===== */
+
+.culture-row{
+  display:flex;
+  align-items:center;
+  gap:50px;
+  margin-bottom:70px;
+  background:white;
+  border-radius:30px;
+  overflow:hidden;
+  box-shadow:0 15px 35px rgba(0,0,0,0.08);
+  transition:0.4s;
+}
+
+.culture-row:hover{
+  transform:translateY(-6px);
+}
+
+.culture-row.reverse{
+  flex-direction:row-reverse;
+}
+
+.culture-img{
+  flex:1;
+}
+
+.culture-img img{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  display:block;
+}
+
+.culture-text{
+  flex:1;
+  padding:40px;
+}
+
+.culture-text span{
+  display:inline-block;
+  background:mintcream;
+  color:seagreen;
+  padding:8px 16px;
+  border-radius:40px;
+  font-size:0.85rem;
+  font-weight:600;
+  margin-bottom:18px;
+}
+
+.culture-text h3{
+  color:seagreen;
+  font-size:2.2rem;
+  margin-bottom:18px;
+}
+
+.culture-text p{
+  line-height:1.9;
+  margin-bottom:25px;
+}
+
+/* ===== BUTTON ===== */
+
+.info-btn{
+  background:seagreen;
+  color:white;
+  border:none;
+  padding:13px 28px;
+  border-radius:40px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.info-btn:hover{
+  transform:translateY(-2px);
+  background:#256d47;
+}
+
+/* ===== MODAL ===== */
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  justify-content:center;
+  align-items:center;
+  z-index:3000;
+  padding:20px;
+}
+
+.modal-content{
+  background:white;
+  width:100%;
+  max-width:700px;
+  border-radius:25px;
+  padding:35px;
+  position:relative;
+  animation:pop 0.3s ease;
+}
+
+@keyframes pop{
+  from{
+    transform:scale(0.9);
+    opacity:0;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+.close{
+  position:absolute;
+  right:18px;
+  top:12px;
+  font-size:26px;
+  cursor:pointer;
+}
+
+.modal-content h2{
+  color:seagreen;
+  margin-bottom:18px;
+  font-size:2rem;
+}
+
+.modal-content p{
+  line-height:1.9;
+}
+
+/* ===== QUOTE SECTION ===== */
+
+.quote-section{
+  padding:20px 10% 100px;
+}
+
+.quote-box{
+  background:
+  linear-gradient(rgba(46,139,87,0.92),rgba(20,90,50,0.92));
+  color:white;
+  border-radius:30px;
+  padding:70px 50px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.quote-box::before{
+  content:"“";
+  position:absolute;
+  top:-30px;
+  left:30px;
+  font-size:12rem;
+  opacity:0.12;
+}
+
+.quote-box h2{
+  font-size:2.5rem;
+  margin-bottom:20px;
+}
+
+.quote-box p{
+  max-width:850px;
+  margin:auto;
+  line-height:1.9;
+  font-size:1.08rem;
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:950px){
+
+  .culture-row,
+  .culture-row.reverse{
+    flex-direction:column;
+  }
+
+  .culture-img img{
+    height:300px;
+  }
+
+}
+
+@media(max-width:768px){
+
+  nav{
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .hero-content h1{
+    font-size:2.8rem;
+  }
+
+  .intro-box{
+    padding:35px;
+  }
+
+  .intro-box h2,
+  .section-title h2{
+    font-size:2.2rem;
+  }
+
+  .culture-text{
+    padding:30px;
+  }
+
+  .culture-text h3{
+    font-size:1.8rem;
+  }
+
+  .quote-box{
+    padding:50px 30px;
+  }
+
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media(max-width:992px){
+
+  nav{
+    padding:16px 5%;
+  }
+
+  section{
+    padding:70px 6%;
+  }
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .hero p{
+    font-size:1rem;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:2.4rem;
+  }
+
+}
+
+/* ===== TABLET ===== */
+
+@media(max-width:768px){
+
+  nav{
+    flex-direction:column;
+    gap:12px;
+    padding:15px 5%;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+  }
+
+  .nav-links a,
+  .drop-btn{
+    padding:10px 14px;
+    font-size:0.95rem;
+  }
+
+  header{
+    height:auto;
+    min-height:65vh;
+  }
+
+  .hero{
+    height:auto;
+    padding:120px 20px 80px;
+  }
+
+  .hero h1{
+    font-size:2.5rem;
+    line-height:1.2;
+  }
+
+  .hero p{
+    font-size:0.96rem;
+    line-height:1.8;
+  }
+
+  section{
+    padding:65px 5%;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:2rem;
+  }
+
+  .section-title p,
+  .timeline-subtitle,
+  .intro p{
+    font-size:0.95rem;
+  }
+
+  .cards,
+  .foods,
+  .gallery,
+  .fact-grid,
+  .timeline-grid,
+  .street-list{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    width:100%;
+    right:-100%;
+  }
+
+  .modal-content{
+    width:95%;
+    padding:25px;
+  }
+
+  .quote-box{
+    padding:35px 25px;
+  }
+
+  .quote-box h2{
+    font-size:1.7rem;
+  }
+
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:480px){
+
+  .logo{
+    font-size:1.4rem;
+    text-align:center;
+  }
+
+  .hero h1{
+    font-size:2rem;
+  }
+
+  .hero p{
+    font-size:0.92rem;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:1.7rem;
+  }
+
+  .intro-box,
+  .street-box,
+  .card-content,
+  .food-content,
+  .fact-card,
+  .timeline-card{
+    padding:20px;
+  }
+
+  .btn,
+  .food button{
+    width:100%;
+  }
+
+  .dropdown-menu{
+    min-width:180px;
+  }
+
+  .gallery-item img,
+  .card img,
+  .food img{
+    height:220px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+
+<nav>
+
+<div class="logo">Kalamansig Tourism</div>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+
+<li>
+<button class="drop-btn" onclick="toggleDropdown('towerMenu')">
+Tower ▾
+</button>
+
+<ul class="dropdown-menu" id="towerMenu">
+<li><a href="history.html">History</a></li>
+<li><a href="facts.html">Facts</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="purpose.html">Purpose</a></li>
+</ul>
+</li>
+
+<li>
+<button class="drop-btn" onclick="toggleDropdown('kalamansigMenu')">
+Kalamansig ▾
+</button>
+
+<ul class="dropdown-menu" id="kalamansigMenu">
+<li><a href="foods.html">Foods</a></li>
+<li><a href="culture.html">Culture</a></li>
+<li><a href="festivities.html">Festivities</a></li>
+</ul>
+</li>
+
+</ul>
+
+</nav>
+
+<!-- ===== HERO ===== -->
+
+<header>
+
+<div class="hero">
+
+<div class="hero-content">
+
+<div class="hero-tag">
+Cultural Identity • Heritage • Community
+</div>
+
+<h1>Culture & Traditions</h1>
+
+<p>
+Discover the vibrant cultural identity of Kalamansig — a municipality shaped by coastal living, Maguindanaon heritage, hospitality, resilience, and generations of traditions passed from one family to another.
+</p>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- ===== INTRO ===== -->
+
+<section class="intro">
+
+<div class="intro-box">
+
+<h2>The Soul of Kalamansig</h2>
+
+<p>
+Kalamansig is more than beaches and historical landmarks. Behind the peaceful coastline lies a rich cultural identity deeply influenced by fishing communities, indigenous traditions, Muslim heritage, and the enduring spirit of bayanihan. Life in Kalamansig revolves around family, respect, cooperation, and the sea — values that continue to shape the municipality through generations.
+<br><br>
+From traditional celebrations and community gatherings to local music, storytelling, food preparation, and coastal livelihoods, culture remains alive in everyday life. The people of Kalamansig preserve both history and tradition while embracing progress, making the town a unique blend of heritage and modern identity.
+</p>
+
+</div>
+
+</section>
+
+<!-- ===== CULTURE HIGHLIGHTS ===== -->
+
+<section class="highlights">
+
+<div class="section-title">
+
+<h2>Cultural Highlights</h2>
+
+<p>
+Explore the traditions, lifestyles, and values that define the identity of Kalamansig and its people.
+</p>
+
+</div>
+
+<!-- ITEM 1 -->
+
+<div class="culture-row">
+
+<div class="culture-img">
+<img src="https://i.imgur.com/QiC4sup.jpeg">
+</div>
+
+<div class="culture-text">
+
+<span>COMMUNITY</span>
+
+<h3>Bayanihan Spirit</h3>
+
+<p>
+One of the strongest traditions in Kalamansig is bayanihan — the practice of helping one another without expecting anything in return. During celebrations, disasters, construction, or fishing activities, communities work together as one family.
+</p>
+
+<button class="info-btn" onclick="openModal(1)">
+Learn More
+</button>
+
+</div>
+
+</div>
+
+<!-- ITEM 2 -->
+
+<div class="culture-row reverse">
+
+<div class="culture-img">
+<img src="https://i.imgur.com/ZqBhLGq.jpeg">
+</div>
+
+<div class="culture-text">
+
+<span>CELEBRATIONS</span>
+
+<h3>Festivals & Traditions</h3>
+
+<p>
+Colorful festivals showcase the town’s cultural diversity through music, dance performances, traditional clothing, local cuisine, and public celebrations that unite residents and visitors alike.
+</p>
+
+<button class="info-btn" onclick="openModal(2)">
+View Traditions
+</button>
+
+</div>
+
+</div>
+
+<!-- ITEM 3 -->
+
+<div class="culture-row">
+
+<div class="culture-img">
+<img src="https://i.imgur.com/ZDcAsiz.jpeg">
+</div>
+
+<div class="culture-text">
+
+<span>COASTAL LIFE</span>
+
+<h3>Fishing Heritage</h3>
+
+<p>
+Fishing remains one of the primary livelihoods in Kalamansig. Coastal life influences local customs, food culture, daily routines, and even traditional knowledge passed from elders to younger generations.
+</p>
+
+<button class="info-btn" onclick="openModal(3)">
+Explore Lifestyle
+</button>
+
+</div>
+
+</div>
+
+<!-- ITEM 4 -->
+
+<div class="culture-row reverse">
+
+<div class="culture-img">
+<img src="https://i.imgur.com/gUNsNil.jpeg">
+</div>
+
+<div class="culture-text">
+
+<span>HERITAGE</span>
+
+<h3>Faith & Identity</h3>
+
+<p>
+Kalamansig reflects a blend of Christian, Muslim, and indigenous influences that coexist peacefully within the municipality. Respect for elders, spirituality, and cultural identity remain deeply valued.
+</p>
+
+<button class="info-btn" onclick="openModal(4)">
+Discover Heritage
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===== QUOTE SECTION ===== -->
+
+<section class="quote-section">
+
+<div class="quote-box">
+
+<h2>A Living Heritage by the Sea</h2>
+
+<p>
+The culture of Kalamansig continues to thrive through its people — through stories shared by elders, songs sung during celebrations, fishermen returning at sunrise, and communities helping one another through every challenge. It is a place where history, tradition, and coastal life remain connected as one.
+</p>
+
+</div>
+
+</section>
+
+<!-- ===== MODALS ===== -->
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">&times;</span>
+
+<h2 id="modalTitle"></h2>
+
+<p id="modalDesc"></p>
+
+</div>
+
+</div>
+
+<script>
+
+/* ===== DROPDOWN ===== */
+
+function toggleDropdown(id){
+
+  const menu = document.getElementById(id);
+
+  document.querySelectorAll(".dropdown-menu").forEach(m=>{
+    if(m!==menu){
+      m.classList.remove("show");
+    }
+  });
+
+  menu.classList.toggle("show");
+}
+
+/* ===== CLOSE DROPDOWN ===== */
+
+window.addEventListener("click", function(e){
+
+  if(!e.target.classList.contains("drop-btn")){
+
+    document.querySelectorAll(".dropdown-menu").forEach(m=>{
+      m.classList.remove("show");
+    });
+
+  }
+
+});
+
+/* ===== MODAL CONTENT ===== */
+
+const cultureData = {
+
+1:[
+"Bayanihan Spirit",
+"The spirit of bayanihan remains deeply rooted in Kalamansig. Neighbors often help each other during community projects, fishing activities, celebrations, and emergencies. This strong sense of unity reflects the warmth and generosity of the people."
+],
+
+2:[
+"Festivals & Traditions",
+"Festivals in Kalamansig are filled with music, cultural dances, colorful clothing, and traditional foods. Celebrations strengthen community bonds while preserving local customs and identity for future generations."
+],
+
+3:[
+"Fishing Heritage",
+"Fishing is not only a livelihood in Kalamansig — it is a way of life. Families wake before sunrise to prepare boats and nets, while local markets become gathering places where fresh seafood and stories are shared daily."
+],
+
+4:[
+"Faith & Identity",
+"Kalamansig is home to diverse communities living together peacefully. Christian, Muslim, and indigenous traditions influence local customs, celebrations, and values, creating a rich and respectful cultural environment."
+]
+
+};
+
+/* ===== OPEN MODAL ===== */
+
+function openModal(id){
+
+  document.getElementById("modal").style.display="flex";
+
+  document.getElementById("modalTitle").innerText = cultureData[id][0];
+
+  document.getElementById("modalDesc").innerText = cultureData[id][1];
+
+}
+
+/* ===== CLOSE MODAL ===== */
+
+function closeModal(){
+
+  document.getElementById("modal").style.display="none";
+
+}
+
+/* ===== CLOSE OUTSIDE ===== */
+
+window.addEventListener("click", function(e){
+
+  if(e.target.id==="modal"){
+    closeModal();
+  }
+
+});
+
+</script>
+
+</body>
+</html>

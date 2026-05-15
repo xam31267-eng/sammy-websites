@@ -1,0 +1,754 @@
+<!-- ========================= -->
+<!-- HISTORY PAGE : history.html -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kalamansig Tower Documentary History</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== BASE ===== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:mintcream;
+  color:darkslategray;
+  overflow-x:hidden;
+}
+
+/* ===== RESPONSIVE IMAGES ===== */
+
+img{
+  max-width:100%;
+  height:auto;
+}
+
+/* ===== NAV ===== */
+
+nav{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 8%;
+  background:rgba(20,90,50,0.95);
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:1000;
+}
+
+.logo{
+  color:white;
+  font-size:1.8rem;
+  font-weight:700;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  list-style:none;
+}
+
+.nav-links li{
+  position:relative;
+}
+
+.nav-links a,
+.drop-btn{
+  color:white;
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-size:1rem;
+  font-weight:500;
+  padding:12px 18px;
+  border-radius:10px;
+  transition:0.3s;
+  text-decoration:none;
+}
+
+.nav-links a:hover,
+.drop-btn:hover{
+  background:rgba(255,255,255,0.12);
+}
+
+/* ===== DROPDOWN ===== */
+
+.dropdown-menu{
+  position:absolute;
+  top:58px;
+  left:0;
+  background:white;
+  min-width:200px;
+  border-radius:12px;
+  display:none;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  overflow:hidden;
+}
+
+.dropdown-menu.show{
+  display:block;
+}
+
+.dropdown-menu a{
+  display:block;
+  padding:12px;
+  color:darkslategray;
+}
+
+.dropdown-menu a:hover{
+  background:mintcream;
+  color:seagreen;
+}
+
+/* ===== HEADER ===== */
+
+header{
+  background:
+  linear-gradient(rgba(0,0,0,0.6),rgba(0,80,0,0.6)),
+  url('https://i.imgur.com/eU1I8w9.jpeg');
+
+  background-size:cover;
+  background-position:center;
+  min-height:65vh;
+  height:auto;
+  padding-top:80px;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+  min-height:calc(65vh - 80px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+.hero-content{
+  width:100%;
+  max-width:950px;
+}
+
+.hero h1{
+  font-size:3.6rem;
+  line-height:1.2;
+  margin-bottom:12px;
+}
+
+.hero p{
+  max-width:900px;
+  margin:auto;
+  line-height:1.8;
+  font-size:1.05rem;
+}
+
+/* ===== BUTTONS ===== */
+
+.btn-group{
+  text-align:center;
+  margin:50px 20px;
+}
+
+.btn{
+  background:seagreen;
+  color:white;
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:10px;
+  font-size:1rem;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  opacity:0.9;
+}
+
+/* ===== SIDEBAR ===== */
+
+.sidebar{
+  position:fixed;
+  right:-420px;
+  top:0;
+  width:420px;
+  height:100%;
+  background:white;
+  box-shadow:-10px 0 25px rgba(0,0,0,0.25);
+  padding:25px;
+  transition:0.35s;
+  overflow-y:auto;
+  z-index:3000;
+}
+
+.sidebar.show{
+  right:0;
+}
+
+.sidebar h2{
+  color:seagreen;
+  margin-bottom:15px;
+}
+
+.sidebar p{
+  line-height:1.8;
+  margin-bottom:15px;
+}
+
+.tag{
+  display:inline-block;
+  background:mintcream;
+  padding:5px 10px;
+  border-radius:8px;
+  margin-bottom:10px;
+  font-size:0.85rem;
+  color:seagreen;
+  font-weight:600;
+}
+
+/* ===== MODAL ===== */
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:4000;
+  padding:20px;
+}
+
+.modal-content{
+  background:white;
+  padding:25px;
+  width:90%;
+  max-width:650px;
+  border-radius:15px;
+  position:relative;
+  max-height:90vh;
+  overflow-y:auto;
+}
+
+.close{
+  position:absolute;
+  top:10px;
+  right:15px;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* ===== OVERLAY ===== */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  z-index:2000;
+}
+
+.overlay.show{
+  display:block;
+}
+
+/* ===== TIMELINE ===== */
+
+section{
+  padding:40px 20px 80px;
+}
+
+.timeline-title{
+  text-align:center;
+  font-size:2.4rem;
+  color:seagreen;
+  margin-bottom:10px;
+}
+
+.timeline-subtitle{
+  text-align:center;
+  max-width:800px;
+  margin:0 auto 50px auto;
+  line-height:1.7;
+}
+
+.timeline-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:25px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.timeline-card{
+  background:white;
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  border-left:5px solid seagreen;
+  transition:0.3s;
+}
+
+.timeline-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 15px 35px rgba(0,0,0,0.12);
+}
+
+.timeline-card .year{
+  display:inline-block;
+  background:seagreen;
+  color:white;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:0.85rem;
+  margin-bottom:10px;
+  font-weight:600;
+}
+
+.timeline-card h3{
+  color:seagreen;
+  margin-bottom:10px;
+}
+
+.timeline-card p{
+  line-height:1.7;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media(max-width:992px){
+
+  nav{
+    padding:16px 5%;
+  }
+
+  section{
+    padding:70px 6%;
+  }
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .hero p{
+    font-size:1rem;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:2.4rem;
+  }
+
+}
+
+/* ===== TABLET ===== */
+
+@media(max-width:768px){
+
+  nav{
+    flex-direction:column;
+    gap:12px;
+    padding:15px 5%;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+  }
+
+  .nav-links a,
+  .drop-btn{
+    padding:10px 14px;
+    font-size:0.95rem;
+  }
+
+  header{
+    height:auto;
+    min-height:65vh;
+  }
+
+  .hero{
+    height:auto;
+    padding:120px 20px 80px;
+  }
+
+  .hero h1{
+    font-size:2.5rem;
+    line-height:1.2;
+  }
+
+  .hero p{
+    font-size:0.96rem;
+    line-height:1.8;
+  }
+
+  section{
+    padding:65px 5%;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:2rem;
+  }
+
+  .section-title p,
+  .timeline-subtitle,
+  .intro p{
+    font-size:0.95rem;
+  }
+
+  .cards,
+  .foods,
+  .gallery,
+  .fact-grid,
+  .timeline-grid,
+  .street-list{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    width:100%;
+    right:-100%;
+  }
+
+  .modal-content{
+    width:95%;
+    padding:25px;
+  }
+
+  .quote-box{
+    padding:35px 25px;
+  }
+
+  .quote-box h2{
+    font-size:1.7rem;
+  }
+
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:480px){
+
+  .logo{
+    font-size:1.4rem;
+    text-align:center;
+  }
+
+  .hero h1{
+    font-size:2rem;
+  }
+
+  .hero p{
+    font-size:0.92rem;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:1.7rem;
+  }
+
+  .intro-box,
+  .street-box,
+  .card-content,
+  .food-content,
+  .fact-card,
+  .timeline-card{
+    padding:20px;
+  }
+
+  .btn,
+  .food button{
+    width:100%;
+  }
+
+  .dropdown-menu{
+    min-width:180px;
+  }
+
+  .gallery-item img,
+  .card img,
+  .food img{
+    height:220px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav>
+
+<div class="logo">Kalamansig Tourism</div>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+
+<li>
+<button class="drop-btn" onclick="toggleDropdown('towerMenu')">Tower ▾</button>
+
+<ul class="dropdown-menu" id="towerMenu">
+<li><a href="history.html">History</a></li>
+<li><a href="facts.html">Facts</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="purpose.html">Purpose</a></li>
+</ul>
+
+</li>
+
+<li>
+<button class="drop-btn" onclick="toggleDropdown('kalamansigMenu')">Kalamansig ▾</button>
+
+<ul class="dropdown-menu" id="kalamansigMenu">
+<li><a href="foods.html">Foods</a></li>
+<li><a href="culture.html">Culture</a></li>
+<li><a href="festivities.html">Festivities</a></li>
+</ul>
+
+</li>
+
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<header>
+
+<div class="hero">
+
+<div class="hero-content">
+
+<h1>Kalamansig Tower</h1>
+
+<p>
+A surviving American-era wireless communication tower that witnessed war, colonization, and modernization in Mindanao.
+</p>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- BUTTONS -->
+
+<div class="btn-group">
+
+<button class="btn" onclick="openModal()">Quick Guide</button>
+
+<button class="btn" onclick="toggleSidebar()">
+Full Documentary History
+</button>
+
+</div>
+
+<!-- SIDEBAR -->
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<div class="sidebar" id="sidebar">
+
+<span class="tag">DOCUMENTARY ARCHIVE</span>
+
+<h2>American Wireless Communication Tower</h2>
+
+<p>
+The Kalamansig Communication Tower was built around <b>1920</b> during the American colonial occupation of the Philippines.
+It is locally known as the American Wireless Communication Tower due to its original function in early telecommunication networks.
+</p>
+
+<p>
+The tower bears the inscription <b>“CARNEGIE USA 517”</b>, indicating that its steel was manufactured by Carnegie Steel Company in the United States and shipped to the Philippines.
+</p>
+
+<p>
+It stood approximately <b>150 feet tall</b> and formed part of a strategic wireless system connecting <b>Cotabato, Malabang, and Lanao</b>.
+</p>
+
+<p>
+During the American period, Mindanao was geographically isolated from Manila. This tower played a crucial role in military coordination, administrative communication, and territorial governance.
+</p>
+
+<p>
+During World War II, many communication structures in Mindanao were destroyed, but this tower remarkably survived, making it one of the few remaining American-era wireless infrastructures in the region.
+</p>
+
+<p>
+By the late 20th century, technological advancements such as satellite and cellular systems replaced its original function, transforming it into a historical landmark rather than an active communication facility.
+</p>
+
+<p>
+Today, it stands in the Poblacion area of Kalamansig as a visible symbol of resilience, history, and colonial-era engineering legacy.
+</p>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">×</span>
+
+<h2>Quick Guide</h2>
+
+<br>
+
+<p><b>Built:</b> ~1920</p>
+
+<br>
+
+<p><b>Function:</b> Wireless communication</p>
+
+<br>
+
+<p><b>Height:</b> 150 feet</p>
+
+<br>
+
+<p><b>Today:</b> Heritage landmark</p>
+
+</div>
+
+</div>
+
+<!-- TIMELINE -->
+
+<section>
+
+<h2 class="timeline-title">
+Historical Timeline of Kalamansig Tower
+</h2>
+
+<p class="timeline-subtitle">
+A chronological journey of its transformation through history.
+</p>
+
+<div class="timeline-grid">
+
+<div class="timeline-card">
+<div class="year">Early 1920s</div>
+<h3>Construction Period</h3>
+<p>The tower was constructed during the American colonial era.</p>
+</div>
+
+<div class="timeline-card">
+<div class="year">1920–1930s</div>
+<h3>Operational Wireless Station</h3>
+<p>The tower functioned as an active communication hub.</p>
+</div>
+
+<div class="timeline-card">
+<div class="year">1940s</div>
+<h3>World War II Survival</h3>
+<p>Remarkably, the Kalamansig Tower survived destruction during wartime.</p>
+</div>
+
+<div class="timeline-card">
+<div class="year">1970s–1990s</div>
+<h3>Technological Obsolescence</h3>
+<p>The tower lost its operational function due to modern communication systems.</p>
+</div>
+
+<div class="timeline-card">
+<div class="year">2000s–Present</div>
+<h3>Heritage Landmark</h3>
+<p>Now preserved as a cultural and historical landmark.</p>
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+function toggleDropdown(id){
+
+  const menu = document.getElementById(id);
+
+  document.querySelectorAll(".dropdown-menu").forEach(m=>{
+
+    if(m!==menu) m.classList.remove("show");
+
+  });
+
+  menu.classList.toggle("show");
+}
+
+function openModal(){
+
+  document.getElementById("modal").style.display="flex";
+
+}
+
+function closeModal(){
+
+  document.getElementById("modal").style.display="none";
+
+}
+
+function toggleSidebar(){
+
+  document.getElementById("sidebar").classList.add("show");
+
+  document.getElementById("overlay").classList.add("show");
+
+}
+
+function closeSidebar(){
+
+  document.getElementById("sidebar").classList.remove("show");
+
+  document.getElementById("overlay").classList.remove("show");
+
+}
+
+window.addEventListener("click", function(e){
+
+  if(e.target.id==="modal"){
+
+    closeModal();
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>

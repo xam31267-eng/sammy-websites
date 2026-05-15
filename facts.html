@@ -1,0 +1,570 @@
+<!-- ========================= -->
+<!-- FACTS PAGE : facts.html -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Quick Facts | Kalamansig Tourism</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== BASE ===== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:mintcream;
+  color:darkslategray;
+  overflow-x:hidden;
+}
+
+/* ===== RESPONSIVE IMAGES ===== */
+
+img{
+  max-width:100%;
+  height:auto;
+}
+
+/* ===== NAV ===== */
+
+nav{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 8%;
+  background:rgba(20,90,50,0.95);
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:1000;
+}
+
+.logo{
+  color:white;
+  font-size:1.8rem;
+  font-weight:700;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:10px;
+  align-items:center;
+}
+
+nav ul li{
+  position:relative;
+}
+
+nav ul li a,
+.drop-btn{
+  color:white;
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-size:1rem;
+  font-weight:500;
+  padding:12px 18px;
+  border-radius:10px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav ul li a:hover,
+.drop-btn:hover{
+  background:rgba(255,255,255,0.12);
+}
+
+/* ===== DROPDOWN ===== */
+
+.dropdown-menu{
+  position:absolute;
+  top:55px;
+  left:0;
+  background:white;
+  min-width:200px;
+  border-radius:12px;
+  display:none;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  overflow:hidden;
+}
+
+.dropdown-menu.show{
+  display:block;
+}
+
+.dropdown-menu a{
+  display:block;
+  padding:12px;
+  color:darkslategray;
+}
+
+.dropdown-menu a:hover{
+  background:mintcream;
+  color:seagreen;
+}
+
+/* ===== HEADER ===== */
+
+header{
+  background:
+  linear-gradient(rgba(0,0,0,0.55),rgba(0,80,0,0.55)),
+  url('https://i.imgur.com/eU1I8w9.jpeg');
+
+  background-size:cover;
+  background-position:center;
+  min-height:60vh;
+  height:auto;
+  padding-top:80px;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+  min-height:calc(60vh - 80px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+.hero-content{
+  width:100%;
+  max-width:900px;
+}
+
+.hero h1{
+  font-size:3.6rem;
+  margin-bottom:10px;
+  line-height:1.2;
+}
+
+.hero p{
+  max-width:800px;
+  margin:auto;
+  line-height:1.8;
+  font-size:1.05rem;
+}
+
+/* ===== SECTION ===== */
+
+section{
+  padding:80px 10%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.section-title h1{
+  font-size:3rem;
+  color:seagreen;
+  margin-bottom:10px;
+}
+
+.section-title p{
+  max-width:800px;
+  margin:15px auto 0 auto;
+  line-height:1.8;
+}
+
+/* ===== FACT CARDS ===== */
+
+.fact-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+.fact-card{
+  background:white;
+  border-radius:18px;
+  padding:25px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  border-left:5px solid seagreen;
+  transition:0.3s;
+}
+
+.fact-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 15px 35px rgba(0,0,0,0.12);
+}
+
+.fact-tag{
+  display:inline-block;
+  background:seagreen;
+  color:white;
+  font-size:0.75rem;
+  padding:6px 12px;
+  border-radius:20px;
+  margin-bottom:12px;
+}
+
+.fact-card h2{
+  color:seagreen;
+  margin-bottom:10px;
+}
+
+.fact-card p{
+  line-height:1.7;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media(max-width:992px){
+
+  nav{
+    padding:16px 5%;
+  }
+
+  section{
+    padding:70px 6%;
+  }
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .hero p{
+    font-size:1rem;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:2.4rem;
+  }
+
+}
+
+/* ===== TABLET ===== */
+
+@media(max-width:768px){
+
+  nav{
+    flex-direction:column;
+    gap:12px;
+    padding:15px 5%;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+  }
+
+  .nav-links a,
+  .drop-btn{
+    padding:10px 14px;
+    font-size:0.95rem;
+  }
+
+  header{
+    height:auto;
+    min-height:65vh;
+  }
+
+  .hero{
+    height:auto;
+    padding:120px 20px 80px;
+  }
+
+  .hero h1{
+    font-size:2.5rem;
+    line-height:1.2;
+  }
+
+  .hero p{
+    font-size:0.96rem;
+    line-height:1.8;
+  }
+
+  section{
+    padding:65px 5%;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:2rem;
+  }
+
+  .section-title p,
+  .timeline-subtitle,
+  .intro p{
+    font-size:0.95rem;
+  }
+
+  .cards,
+  .foods,
+  .gallery,
+  .fact-grid,
+  .timeline-grid,
+  .street-list{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    width:100%;
+    right:-100%;
+  }
+
+  .modal-content{
+    width:95%;
+    padding:25px;
+  }
+
+  .quote-box{
+    padding:35px 25px;
+  }
+
+  .quote-box h2{
+    font-size:1.7rem;
+  }
+
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:480px){
+
+  .logo{
+    font-size:1.4rem;
+    text-align:center;
+  }
+
+  .hero h1{
+    font-size:2rem;
+  }
+
+  .hero p{
+    font-size:0.92rem;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:1.7rem;
+  }
+
+  .intro-box,
+  .street-box,
+  .card-content,
+  .food-content,
+  .fact-card,
+  .timeline-card{
+    padding:20px;
+  }
+
+  .btn,
+  .food button{
+    width:100%;
+  }
+
+  .dropdown-menu{
+    min-width:180px;
+  }
+
+  .gallery-item img,
+  .card img,
+  .food img{
+    height:220px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav>
+
+<div class="logo">Kalamansig Tourism</div>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+
+<li>
+<button class="drop-btn" onclick="toggleDropdown('towerMenu')">
+Tower ▾
+</button>
+
+<ul class="dropdown-menu" id="towerMenu">
+<li><a href="history.html">History</a></li>
+<li><a href="facts.html">Facts</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="purpose.html">Purpose</a></li>
+</ul>
+
+</li>
+
+<li>
+<button class="drop-btn" onclick="toggleDropdown('kalamansigMenu')">
+Kalamansig ▾
+</button>
+
+<ul class="dropdown-menu" id="kalamansigMenu">
+<li><a href="foods.html">Foods</a></li>
+<li><a href="culture.html">Culture</a></li>
+<li><a href="festivities.html">Festivities</a></li>
+</ul>
+
+</li>
+
+</ul>
+
+</nav>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="hero">
+
+<div class="hero-content">
+
+<h1>Quick Facts</h1>
+
+<p>
+Essential highlights about Kalamansig and its most iconic landmark — the historic American-era Kalamansig Tower.
+</p>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- FACTS SECTION -->
+
+<section>
+
+<div class="section-title">
+
+<h1>Quick Facts</h1>
+
+<p>
+A clean overview of Kalamansig’s identity, economy, culture, and its historical communication tower.
+</p>
+
+</div>
+
+<div class="fact-grid">
+
+<div class="fact-card">
+
+<div class="fact-tag">Province</div>
+
+<h2>Sultan Kudarat</h2>
+
+<p>
+A province in SOCCSKSARGEN known for coastal towns, agriculture, and cultural diversity.
+</p>
+
+</div>
+
+<div class="fact-card">
+
+<div class="fact-tag">Livelihood</div>
+
+<h2>Fishing & Agriculture</h2>
+
+<p>
+Main source of income for locals supported by rich marine waters and fertile land.
+</p>
+
+</div>
+
+<div class="fact-card">
+
+<div class="fact-tag">Landmark</div>
+
+<h2>Kalamansig Tower</h2>
+
+<p>
+An American-era wireless communication tower built around 1920 and now a heritage symbol.
+</p>
+
+</div>
+
+<div class="fact-card">
+
+<div class="fact-tag">Identity</div>
+
+<h2>Coastal Municipality</h2>
+
+<p>
+Known for peaceful lifestyle, scenic coastlines, and strong community culture.
+</p>
+
+</div>
+
+<div class="fact-card">
+
+<div class="fact-tag">Tourism</div>
+
+<h2>Nature & Heritage</h2>
+
+<p>
+Beaches, cultural traditions, and historical landmarks attract visitors yearly.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+function toggleDropdown(id){
+
+  const menu = document.getElementById(id);
+
+  document.querySelectorAll(".dropdown-menu").forEach(m=>{
+
+    if(m!==menu) m.classList.remove("show");
+
+  });
+
+  menu.classList.toggle("show");
+}
+
+window.addEventListener("click", function(e){
+
+  if(!e.target.classList.contains("drop-btn")){
+
+    document.querySelectorAll(".dropdown-menu")
+    .forEach(m=>m.classList.remove("show"));
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>

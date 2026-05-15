@@ -1,0 +1,922 @@
+<!-- ========================= -->
+<!-- FOODS PAGE : foods.html -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Foods of Kalamansig | Kalamansig Tourism</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== BASE ===== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:mintcream;
+  color:darkslategray;
+  overflow-x:hidden;
+}
+
+/* ===== NAVIGATION ===== */
+
+nav{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 8%;
+  background:rgba(20,90,50,0.95);
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:1000;
+  backdrop-filter:blur(8px);
+}
+
+.logo{
+  color:white;
+  font-size:1.8rem;
+  font-weight:700;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  list-style:none;
+}
+
+.nav-links li{
+  position:relative;
+}
+
+.nav-links a,
+.drop-btn{
+  color:white;
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-size:1rem;
+  font-weight:500;
+  padding:12px 18px;
+  border-radius:10px;
+  transition:0.3s;
+  text-decoration:none;
+}
+
+.nav-links a:hover,
+.drop-btn:hover{
+  background:rgba(255,255,255,0.12);
+}
+
+/* ===== DROPDOWN ===== */
+
+.dropdown-menu{
+  position:absolute;
+  top:58px;
+  left:0;
+  background:white;
+  min-width:220px;
+  border-radius:14px;
+  overflow:hidden;
+  display:none;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.dropdown-menu.show{
+  display:block;
+}
+
+.dropdown-menu a{
+  display:block;
+  padding:14px 16px;
+  color:darkslategray;
+}
+
+.dropdown-menu a:hover{
+  background:mintcream;
+  color:seagreen;
+}
+
+/* ===== HEADER ===== */
+
+header{
+  background:
+  linear-gradient(rgba(0,0,0,0.55),rgba(0,80,0,0.55)),
+  url('https://i.imgur.com/gIUQL0G.jpeg');
+
+  background-size:cover;
+  background-position:center;
+  height:75vh;
+  padding-top:80px;
+  position:relative;
+}
+
+.hero{
+  height:calc(75vh - 80px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+.hero-content{
+  max-width:950px;
+}
+
+.hero-content h1{
+  font-size:4.2rem;
+  margin-bottom:15px;
+  text-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.hero-content p{
+  max-width:850px;
+  margin:auto;
+  line-height:1.9;
+  font-size:1.08rem;
+}
+
+/* ===== INTRO SECTION ===== */
+
+.intro{
+  padding:90px 10%;
+}
+
+.intro-box{
+  background:white;
+  padding:45px;
+  border-radius:24px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.08);
+  border-top:6px solid seagreen;
+}
+
+.intro-box h2{
+  color:seagreen;
+  font-size:2.5rem;
+  margin-bottom:20px;
+}
+
+.intro-box p{
+  line-height:1.9;
+  margin-bottom:18px;
+}
+
+/* ===== FOOD GRID ===== */
+
+section{
+  padding:30px 10% 90px;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.section-title h1{
+  font-size:3rem;
+  color:seagreen;
+  margin-bottom:15px;
+}
+
+.section-title p{
+  max-width:850px;
+  margin:auto;
+  line-height:1.8;
+}
+
+.foods{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:28px;
+}
+
+.food{
+  background:white;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 12px 30px rgba(0,0,0,0.08);
+  transition:0.35s;
+  position:relative;
+}
+
+.food:hover{
+  transform:translateY(-8px);
+}
+
+.food img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+}
+
+.food-content{
+  padding:25px;
+}
+
+.food h2{
+  color:seagreen;
+  margin-bottom:12px;
+}
+
+.food p{
+  line-height:1.7;
+  margin-bottom:20px;
+}
+
+.food button{
+  padding:12px 24px;
+  border:none;
+  background:seagreen;
+  color:white;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+  font-weight:600;
+}
+
+.food button:hover{
+  background:darkgreen;
+}
+
+/* ===== STREET FOOD SECTION ===== */
+
+.street-food{
+  padding:90px 10%;
+}
+
+.street-box{
+  background:
+  linear-gradient(rgba(20,90,50,0.9),rgba(20,90,50,0.9)),
+  url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop');
+
+  background-size:cover;
+  background-position:center;
+  border-radius:30px;
+  padding:60px;
+  color:white;
+}
+
+.street-box h2{
+  font-size:2.8rem;
+  margin-bottom:20px;
+}
+
+.street-box p{
+  line-height:1.9;
+  margin-bottom:20px;
+}
+
+.street-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+
+.street-item{
+  background:rgba(255,255,255,0.12);
+  padding:25px;
+  border-radius:18px;
+  backdrop-filter:blur(5px);
+}
+
+/* ===== MODAL ===== */
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  justify-content:center;
+  align-items:center;
+  z-index:5000;
+  padding:20px;
+}
+
+.modal-content{
+  background:white;
+  width:90%;
+  max-width:700px;
+  border-radius:20px;
+  padding:35px;
+  position:relative;
+  animation:pop 0.3s ease;
+}
+
+@keyframes pop{
+  from{
+    transform:scale(0.9);
+    opacity:0;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+.close{
+  position:absolute;
+  right:18px;
+  top:10px;
+  font-size:28px;
+  cursor:pointer;
+}
+
+.modal-content h2{
+  color:seagreen;
+  margin-bottom:15px;
+}
+
+.modal-content p{
+  line-height:1.9;
+}
+
+
+/* ===== MOBILE ===== */
+
+@media(max-width:768px){
+
+  nav{
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .hero-content h1{
+    font-size:2.8rem;
+  }
+
+  .intro-box,
+  .street-box{
+    padding:30px;
+  }
+
+  .street-box h2{
+    font-size:2rem;
+  }
+
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media(max-width:992px){
+
+  nav{
+    padding:16px 5%;
+  }
+
+  section{
+    padding:70px 6%;
+  }
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .hero p{
+    font-size:1rem;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:2.4rem;
+  }
+
+}
+
+/* ===== TABLET ===== */
+
+@media(max-width:768px){
+
+  nav{
+    flex-direction:column;
+    gap:12px;
+    padding:15px 5%;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+  }
+
+  .nav-links a,
+  .drop-btn{
+    padding:10px 14px;
+    font-size:0.95rem;
+  }
+
+  header{
+    height:auto;
+    min-height:65vh;
+  }
+
+  .hero{
+    height:auto;
+    padding:120px 20px 80px;
+  }
+
+  .hero h1{
+    font-size:2.5rem;
+    line-height:1.2;
+  }
+
+  .hero p{
+    font-size:0.96rem;
+    line-height:1.8;
+  }
+
+  section{
+    padding:65px 5%;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:2rem;
+  }
+
+  .section-title p,
+  .timeline-subtitle,
+  .intro p{
+    font-size:0.95rem;
+  }
+
+  .cards,
+  .foods,
+  .gallery,
+  .fact-grid,
+  .timeline-grid,
+  .street-list{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    width:100%;
+    right:-100%;
+  }
+
+  .modal-content{
+    width:95%;
+    padding:25px;
+  }
+
+  .quote-box{
+    padding:35px 25px;
+  }
+
+  .quote-box h2{
+    font-size:1.7rem;
+  }
+
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:480px){
+
+  .logo{
+    font-size:1.4rem;
+    text-align:center;
+  }
+
+  .hero h1{
+    font-size:2rem;
+  }
+
+  .hero p{
+    font-size:0.92rem;
+  }
+
+  .section-title h1,
+  .timeline-title{
+    font-size:1.7rem;
+  }
+
+  .intro-box,
+  .street-box,
+  .card-content,
+  .food-content,
+  .fact-card,
+  .timeline-card{
+    padding:20px;
+  }
+
+  .btn,
+  .food button{
+    width:100%;
+  }
+
+  .dropdown-menu{
+    min-width:180px;
+  }
+
+  .gallery-item img,
+  .card img,
+  .food img{
+    height:220px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+
+<nav>
+
+<div class="logo">Kalamansig Tourism</div>
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+
+<li>
+<button class="drop-btn" onclick="toggleDropdown('towerMenu')">
+Tower ▾
+</button>
+
+<ul class="dropdown-menu" id="towerMenu">
+<li><a href="history.html">History</a></li>
+<li><a href="facts.html">Facts</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="purpose.html">Purpose</a></li>
+</ul>
+</li>
+
+<li>
+<button class="drop-btn" onclick="toggleDropdown('kalamansigMenu')">
+Kalamansig ▾
+</button>
+
+<ul class="dropdown-menu" id="kalamansigMenu">
+<li><a href="foods.html">Foods</a></li>
+<li><a href="culture.html">Culture</a></li>
+<li><a href="festivities.html">Festivities</a></li>
+</ul>
+</li>
+
+</ul>
+
+</nav>
+
+<!-- ===== HEADER ===== -->
+
+<header>
+
+<div class="hero">
+
+<div class="hero-content">
+
+<h1>Foods of Kalamansig</h1>
+
+<p>
+From fresh seafood harvested along the Moro Gulf to traditional Maguindanaoan delicacies wrapped in banana leaves, Kalamansig offers a culinary experience deeply connected to its coastal identity, history, and culture.
+</p>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- ===== INTRODUCTION ===== -->
+
+<section class="intro">
+
+<div class="intro-box">
+
+<h2>A Taste of Coastal Mindanao</h2>
+
+<p>
+Kalamansig, a coastal municipality in Sultan Kudarat, is known not only for its historical American Wireless Communication Tower but also for its vibrant culinary culture shaped by the sea, agriculture, and Maguindanaoan traditions.
+</p>
+
+<p>
+Because the town sits near rich fishing grounds along the Celebes Sea and Moro Gulf, seafood has become a major part of daily life. Fresh tuna, blue marlin, squid, shellfish, and reef fish are common sights in the local fish port and public market.
+</p>
+
+<p>
+The cuisine of Kalamansig reflects a blend of indigenous flavors, Muslim culinary heritage, and traditional Filipino cooking techniques. Meals are often simple yet flavorful, emphasizing freshness, spices, coconut, grilled dishes, and locally harvested ingredients.
+</p>
+
+<p>
+Street food culture also thrives in the town center and near the public market, where vendors sell grilled skewers, native delicacies, sweet rice snacks, fresh seaweed salads, and warm banana-leaf-wrapped meals for travelers and locals alike.
+</p>
+
+</div>
+
+</section>
+
+<!-- ===== MAIN FOODS ===== -->
+
+<section>
+
+<div class="section-title">
+
+<h1>Signature Foods & Delicacies</h1>
+
+<p>
+Explore the iconic dishes, seafood traditions, beverages, and native specialties that define the culinary identity of Kalamansig.
+</p>
+
+</div>
+
+<div class="foods">
+
+<!-- FOOD 1 -->
+
+<div class="food">
+
+<img src="https://i.imgur.com/pIoUcmM.jpeg">
+
+<div class="food-content">
+
+<h2>Pastil</h2>
+
+<p>
+The most iconic local meal made with rice topped with shredded chicken, beef, or fish flakes wrapped in banana leaves.
+</p>
+
+<button onclick="openModal(1)">Learn More</button>
+
+</div>
+
+</div>
+
+<!-- FOOD 2 -->
+
+<div class="food">
+
+<img src="https://i.imgur.com/9Y5T57y.jpeg">
+
+<div class="food-content">
+
+<h2>Seafood</h2>
+
+<p>
+Kalamansig is known for Yellowfin Tuna, Blue Marlin, squid, reef fish, and fresh shellfish directly from the coast.
+</p>
+
+<button onclick="openModal(2)">Learn More</button>
+
+</div>
+
+</div>
+
+<!-- FOOD 3 -->
+
+<div class="food">
+
+<img src="https://i.imgur.com/zGkAUl7.png">
+
+<div class="food-content">
+
+<h2>Native Chicken Soup</h2>
+
+<p>
+A savory local broth flavored with banana stem, pigeon peas, and native chicken.
+</p>
+
+<button onclick="openModal(3)">Learn More</button>
+
+</div>
+
+</div>
+
+<!-- FOOD 4 -->
+
+<div class="food">
+
+<img src="https://i.imgur.com/0W4B80Z.jpeg">
+
+<div class="food-content">
+
+<h2>Grilled Street Food</h2>
+
+<p>
+From fish tempura to grilled skewers and calamares, street food culture thrives in Kalamansig.
+</p>
+
+<button onclick="openModal(4)">Learn More</button>
+
+</div>
+
+</div>
+
+<!-- FOOD 5 -->
+
+<div class="food">
+
+<img src="https://i.imgur.com/wtxDRvm.png">
+
+<div class="food-content">
+
+<h2>Sultan Kudarat Coffee</h2>
+
+<p>
+Locally produced Robusta and Arabica coffee with rich chocolatey and nutty flavor profiles.
+</p>
+
+<button onclick="openModal(5)">Learn More</button>
+
+</div>
+
+</div>
+
+<!-- FOOD 6 -->
+
+<div class="food">
+
+<img src="https://i.imgur.com/3a8YMMk.jpeg">
+
+<div class="food-content">
+
+<h2>Fresh Tropical Fruits</h2>
+
+<p>
+Durian, marang, pomelo, and coconut-based desserts are popular across the municipality.
+</p>
+
+<button onclick="openModal(6)">Learn More</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===== STREET FOOD ===== -->
+
+<section class="street-food">
+
+<div class="street-box">
+
+<h2>Kalamansig Street Food Culture</h2>
+
+<p>
+Street food in Kalamansig is a vibrant part of everyday life. Near the public market, terminal areas, and fish port, vendors prepare grilled seafood, native Muslim delicacies, sweet rice cakes, and fried snacks that reflect the town’s coastal identity and Maguindanaoan heritage.
+</p>
+
+<p>
+Visitors often experience the aroma of charcoal grilling in the afternoons as vendors prepare fish tempura, isaw, squid rings, banana cue, and traditional delicacies sold fresh from roadside stalls.
+</p>
+
+<div class="street-list">
+
+<div class="street-item">
+<h3>Public Market</h3>
+<p>
+The best place for early morning pastil, native delicacies, fresh seafood, and local breakfast meals.
+</p>
+</div>
+
+<div class="street-item">
+<h3>Fish Port Area</h3>
+<p>
+Known for freshly grilled seafood snacks and direct fish trading from fishing boats.
+</p>
+</div>
+
+<div class="street-item">
+<h3>Town Center</h3>
+<p>
+Popular for afternoon street snacks, grilled skewers, tempura, calamares, and sweet treats.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===== MODAL ===== -->
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">&times;</span>
+
+<h2 id="modalTitle"></h2>
+
+<p id="modalDesc"></p>
+
+</div>
+
+</div>
+
+<script>
+
+/* ===== DROPDOWN ===== */
+
+function toggleDropdown(id){
+
+  const menu = document.getElementById(id);
+
+  document.querySelectorAll(".dropdown-menu").forEach(m=>{
+    if(m!==menu) m.classList.remove("show");
+  });
+
+  menu.classList.toggle("show");
+}
+
+window.addEventListener("click", function(e){
+
+  if(!e.target.classList.contains("drop-btn")){
+    document.querySelectorAll(".dropdown-menu")
+    .forEach(m=>m.classList.remove("show"));
+  }
+
+});
+
+/* ===== MODAL DATA ===== */
+
+const foodData = {
+
+1:[
+"Pastil",
+"Pastil is one of the most iconic meals in Muslim Mindanao and a staple food in Kalamansig. It consists of steamed rice topped with shredded chicken, beef, or fish flakes called kagikit, then wrapped carefully in banana leaves. Because it is affordable, portable, and flavorful, it became popular among workers, students, fishermen, and travelers."
+],
+
+2:[
+"Fresh Seafood",
+"Kalamansig is a coastal municipality facing the Celebes Sea and Moro Gulf, making seafood a major part of its economy and cuisine. Yellowfin Tuna, Blue Marlin, squid, reef fish, shrimp, and shellfish are commonly sold fresh at the fish port and public market every morning."
+],
+
+3:[
+"Native Chicken with Banana Stem",
+"This traditional dish resembles tinola but uses sliced banana pith and pigeon peas or kadyos to create a deeper and earthier flavor. It reflects the agricultural traditions of the region and is commonly prepared during gatherings and family occasions."
+],
+
+4:[
+"Street Food & Grilled Favorites",
+"Kalamansig’s streets become lively in the afternoon as vendors prepare grilled isaw, chicken feet, tempura, calamares, fish balls, and barbecue. Because the town is near the coast, seafood snacks are often fresher and more affordable compared to larger cities."
+],
+
+5:[
+"Sultan Kudarat Coffee",
+"Sultan Kudarat is widely recognized as one of the coffee-producing provinces of the Philippines. Local Robusta and Arabica beans are known for their rich, nutty, and chocolatey flavors. Cafés and coffee processing shops around the province promote locally sourced coffee products."
+],
+
+6:[
+"Tropical Fruits & Desserts",
+"Fresh marang, durian, pomelo, coconuts, and banana-based delicacies are abundant in Kalamansig. Locals often prepare fruit shakes, sweet desserts, and snacks using ingredients harvested from nearby farms and mountain areas."
+]
+
+};
+
+/* ===== OPEN MODAL ===== */
+
+function openModal(id){
+
+  document.getElementById("modal").style.display="flex";
+
+  document.getElementById("modalTitle").innerText=foodData[id][0];
+
+  document.getElementById("modalDesc").innerText=foodData[id][1];
+
+}
+
+/* ===== CLOSE MODAL ===== */
+
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+}
+
+/* ===== CLICK OUTSIDE ===== */
+
+window.addEventListener("click", function(e){
+
+  if(e.target.id==="modal"){
+    closeModal();
+  }
+
+});
+
+</script>
+
+</body>
+</html>
